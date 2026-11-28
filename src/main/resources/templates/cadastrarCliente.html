@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${editando} ? 'Editar cliente' : 'Novo cliente'">Cliente</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="container topbar-content">
+        <a class="brand" th:href="@{/}">Loja <span>Clientes</span></a>
+        <a class="button button-light" th:href="@{/}">Voltar à lista</a>
+    </div>
+</header>
+
+<main class="container page">
+    <section class="page-heading">
+        <p class="eyebrow">GESTÃO DE CLIENTES</p>
+        <h1 th:text="${editando} ? 'Editar cliente' : 'Cadastrar cliente'">Cadastrar cliente</h1>
+        <p>Preencha os dados abaixo para manter o cadastro atualizado.</p>
+    </section>
+
+    <form class="panel form-grid"
+            th:action="${editando} ? @{/clientes/{id}(id=${cliente.id})} : @{/clientes}"
+            th:object="${cliente}" method="post">
+        <label>
+            Nome
+            <input type="text" th:field="*{nome}" maxlength="255" required>
+        </label>
+        <label>
+            CPF
+            <input type="text" th:field="*{cpf}" maxlength="14" required>
+        </label>
+        <label>
+            E-mail
+            <input type="email" th:field="*{email}" maxlength="255" required>
+        </label>
+        <label>
+            Telefone
+            <input type="text" th:field="*{telefone}" maxlength="255">
+        </label>
+        <label>
+            Nível do cliente
+            <select th:field="*{nivelCliente}" required>
+                <option value="">Selecione um nível</option>
+                <option th:each="nivel : ${niveis}"
+                        th:value="${nivel.name()}"
+                        th:text="${nivel.descricao}">Bronze</option>
+            </select>
+        </label>
+        <label>
+            Data da última compra
+            <input type="date" th:field="*{dataUltimaCompra}">
+        </label>
+        <div class="form-actions">
+            <a class="button button-secondary" th:href="@{/}">Cancelar</a>
+            <button class="button button-primary" type="submit"
+                    th:text="${editando} ? 'Salvar alterações' : 'Cadastrar cliente'">Salvar</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

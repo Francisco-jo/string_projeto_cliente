@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clientes | Loja</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="container topbar-content">
+        <a class="brand" th:href="@{/}">Loja <span>Clientes</span></a>
+        <a class="button button-light" th:href="@{/clientes/novo}">+ Novo cliente</a>
+    </div>
+</header>
+
+<main class="container page">
+    <section class="hero">
+        <div>
+            <p class="eyebrow">PAINEL DE GESTÃO</p>
+            <h1>Seus clientes, em um só lugar.</h1>
+            <p>Consulte e mantenha os cadastros da sua loja atualizados.</p>
+        </div>
+        <div class="stat-card">
+            <strong th:text="${#lists.size(clientes)}">0</strong>
+            <span>clientes cadastrados</span>
+        </div>
+    </section>
+
+    <section class="list-section">
+        <div class="section-heading">
+            <div>
+                <h2>Clientes cadastrados</h2>
+                <p>Visualize, edite ou remova um cadastro.</p>
+            </div>
+            <a class="button button-primary" th:href="@{/clientes/novo}">Cadastrar cliente</a>
+        </div>
+
+        <div class="panel table-wrap" th:if="${!#lists.isEmpty(clientes)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>E-mail</th>
+                    <th>Nível</th>
+                    <th class="actions-heading">Ações</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="cliente : ${clientes}">
+                    <td class="client-name" th:text="${cliente.nome}">Nome</td>
+                    <td th:text="${cliente.cpf}">CPF</td>
+                    <td th:text="${cliente.email}">E-mail</td>
+                    <td><span class="badge" th:text="${cliente.nivelCliente.descricao}">Nível</span></td>
+                    <td class="row-actions">
+                        <a class="button button-small button-secondary"
+                            th:href="@{/clientes/{id}(id=${cliente.id})}">Ver</a>
+                        <a class="button button-small button-secondary"
+                            th:href="@{/clientes/{id}/editar(id=${cliente.id})}">Editar</a>
+                        <form th:action="@{/clientes/{id}/excluir(id=${cliente.id})}" method="post"
+                            onsubmit="return confirm('Deseja excluir este cliente?')">
+                            <button class="button button-small button-danger" type="submit">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel empty-state" th:if="${#lists.isEmpty(clientes)}">
+            <h3>Nenhum cliente cadastrado</h3>
+            <p>Comece adicionando o primeiro cliente da sua loja.</p>
+            <a class="button button-primary" th:href="@{/clientes/novo}">Cadastrar primeiro cliente</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

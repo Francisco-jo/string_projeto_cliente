@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalhes do cliente | Loja</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="container topbar-content">
+        <a class="brand" th:href="@{/}">Loja <span>Clientes</span></a>
+        <a class="button button-light" th:href="@{/}">Voltar à lista</a>
+    </div>
+</header>
+
+<main class="container page">
+    <section class="page-heading">
+        <p class="eyebrow">CADASTRO DE CLIENTE</p>
+        <h1 th:text="${cliente.nome}">Nome do cliente</h1>
+        <p>Detalhes do cadastro.</p>
+    </section>
+
+    <section class="panel details-grid">
+        <div><span>CPF</span><strong th:text="${cliente.cpf}">CPF</strong></div>
+        <div><span>E-mail</span><strong th:text="${cliente.email}">E-mail</strong></div>
+        <div><span>Telefone</span><strong th:text="${cliente.telefone ?: 'Não informado'}">Telefone</strong></div>
+        <div><span>Nível</span><strong th:text="${cliente.nivelCliente.descricao}">Nível</strong></div>
+        <div><span>Última compra</span><strong th:text="${cliente.dataUltimaCompra ?: 'Não informada'}">Data</strong></div>
+        <div class="form-actions">
+            <a class="button button-secondary" th:href="@{/}">Voltar</a>
+            <a class="button button-primary"
+                th:href="@{/clientes/{id}/editar(id=${cliente.id})}">Editar cliente</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>
