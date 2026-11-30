@@ -6,6 +6,13 @@ import com.lojas.cliente.model.Cliente;
 
 @Repository
 public interface ClienteRepository extends JpaRepository<Cliente, Long> {
+    boolean existsByCpf(String cpf);
+
+    boolean existsByEmail(String email);
+
+    boolean existsByCpfAndIdNot(String cpf, Long id);
+
+    boolean existsByEmailAndIdNot(String email, Long id);
 
 }
 // Esse comando cria uma camada com Banco de Dados (BD - repositório) para entidade cliente

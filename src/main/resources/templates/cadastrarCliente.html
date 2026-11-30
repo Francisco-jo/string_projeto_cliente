@@ -24,6 +24,7 @@
     <form class="panel form-grid"
             th:action="${editando} ? @{/clientes/{id}(id=${cliente.id})} : @{/clientes}"
             th:object="${cliente}" method="post">
+        <p class="form-error" role="alert" th:if="${erro}" th:text="${erro}"></p>
         <label>
             Nome
             <input type="text" th:field="*{nome}" maxlength="255" required>
